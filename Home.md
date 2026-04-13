@@ -1,58 +1,73 @@
-# CS4135 - E-Commerce Microservices Platform
-## Project Overview
+# CS4135 — Software Architectures Project  
+## Group 3 — Project Wiki (Home)
 
-This project implements an e-commerce web application using a microservices architecture. The goal is to design and develop a scalable and modular system that reflects modern backend architectural practices while delivering a functional full-stack application.
+**Department of Computer Science and Information Systems**  
+**Faculty of Science and Engineering, University of Limerick**
 
-The system allows customers to browse products, manage a cart, place orders, and complete a simulated payment process. Administrative users can manage products and monitor orders.
+---
 
-The project is being developed as part of the CS4135 Software Architectures module.
+### Repository links
 
-***
+| Resource | URL |
+|----------|-----|
+| GitHub repository | https://github.com/cormacGreaney/CS4135_Group67 |
+| GitHub Wiki | https://github.com/cormacGreaney/CS4135_Group67/wiki |
 
-## Architecture Style
+---
 
-We are using a microservices architecture. Each major business capability is implemented as an independent service with clearly defined responsibilities.
+### Team
 
-The services communicate through REST APIs via an API Gateway. This keeps service boundaries clean and allows individual services to evolve independently.
+| Name | Student ID | Role |
+|------|------------|------|
+| Cormac Greaney | 22352228 | Project Manager / Scrum Master |
+| Jakub Pawlowicz | 22342052 | Backend Lead (Spring Boot) |
+| Robert Lyons | 22348581 | Frontend Lead (React) |
+| Neil Coleman | 21237344 | DevOps / CI-CD & Deployment |
+| William Walsh | 22345302 | QA / Testing Lead |
+| Jan Lawinski | 22340343 | Documentation / Architecture Lead |
 
-Planned services include:
+Roles give clear ownership for decisions and reviews; everyone may contribute across areas when needed.
 
-* API Gateway
-* User Service (authentication and profiles)
-* Product Service (catalogue and search)
-* Order Service (cart and checkout)
-* Payment Service (payment simulation)
+---
 
-***
+### Table of contents (this wiki)
 
-## Technology Stack
+1. **Home** (this page) — summary, links, quick start  
+2. **Stack documentation** — one page per major part of the system (see list below)
 
-### Frontend
-* React (Vite)
+**Stack documentation pages**
 
-### Backend
-* Spring Boot (Java)
+| # | Page | Description |
+|---|------|-------------|
+| 1 | API Gateway | Spring Cloud Gateway, routes, CORS, environment-based service URLs |
+| 2 | User Service | Authentication, JWT, users, PostgreSQL |
+| 3 | Product Service | Catalogue, images, MySQL, internal stock API |
+| 4 | Order Service | Orders, cart operations, MySQL, RabbitMQ integration |
+| 5 | Payment Service | Simulated payments, PostgreSQL, RabbitMQ, order callbacks |
+| 6 | Database — PostgreSQL (User Service) | `user_service` database in Docker Compose |
+| 7 | Database — PostgreSQL (Payment Service) | `payment_service` database (separate instance) |
+| 8 | Database — MySQL (Order Service) | `order_service` database |
+| 9 | Database — MySQL (Product Service) | `product_service` database |
+| 10 | Frontend | React (Vite), routing, API client, Compose setup |
+| 11 | RabbitMQ | Topic exchange, routing keys, queues, order–payment flow |
+| 12 | Docker and Compose | Full stack, env vars, volumes, CI/CD pointers |
 
-### Database
-* PostgreSQL (or H2 during development)
+Use the wiki sidebar or search to open each page.
 
-### Version Control
-* GitHub
+---
 
-***
+### Project overview
+This project is an **e-commerce platform** used to demonstrate **software architecture** ideas from CS4135: **microservices** and clear service boundaries, an **API gateway**, **stateless JWT security**, **database per service**, and **synchronous REST** together with **asynchronous messaging** (RabbitMQ) between order and payment flows.
 
-## Repository
+At a high level, **customers** browse a product catalogue, manage a cart, place orders, and complete **simulated** payments; **administrators** maintain products and can work with order-related APIs as implemented. The **React (Vite)** client sends all API traffic through the **gateway**; backend services are not the browser’s direct entry point in normal use.
 
-GitHub Repository:
-https://github.com/cormacGreaney/CS4135_Group67
+---
 
-***
+### Quick start (local full stack)
 
-## Team Members
+**Prerequisites:** Docker and Docker Compose (see root `README.md` for Java/Node notes if you run pieces outside Compose).
 
-* Cormac Greaney
-* Neil Coleman
-* Robert Lyons
-* Jakub Pawlowicz
-* William Walsh
-* Jan Lawinski
+From the **repository root**:
+
+```text
+npm run dev
